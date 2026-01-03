@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CNN Clone - Breaking News</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f0f0f0; color: #333; line-height: 1.6; }
+        header { background: #c00; color: white; padding: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo { font-size: 1.8rem; font-weight: bold; }
+        nav ul { display: flex; list-style: none; flex-wrap: wrap; }
+        nav li { margin: 0.5rem 1rem; }
+        nav a { color: white; text-decoration: none; font-weight: bold; }
+
+        .featured { background: white; padding: 1.5rem; margin: 1rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; }
+        .featured img { width: 100%; height: auto; max-height: 300px; object-fit: cover; border-radius: 8px; }
+        .featured h1 { font-size: 1.8rem; margin: 1rem 0; }
+        .featured a { display: inline-block; background: #c00; color: white; padding: 0.8rem 1.5rem; text-decoration: none; border-radius: 5px; margin-top: 1rem; }
+
+        #categories { padding: 1rem; }
+        h2 { text-align: left; margin-left: 1rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+        .card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .card img { width: 100%; height: 180px; object-fit: cover; }
+        .card-body { padding: 1rem; }
+        .card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .card p { font-size: 0.9rem; color: #555; margin-bottom: 1rem; }
+        .card a { color: #c00; text-decoration: none; font-weight: bold; }
+
+        footer { text-align: center; padding: 1.5rem; background: #333; color: white; margin-top: 2rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">CNN Clone</div>
+        <nav>
+            <ul>
+                <li><a href="#">World</a></li>
+                <li><a href="#">Sports</a></li>
+                <li><a href="#">Technology</a></li>
+                <li><a href="#">Entertainment</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="featured" class="featured"></section>
+
+        <section id="categories">
+            <h2>Latest News</h2>
+            <div class="grid" id="news-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 CNN Clone | CWI Task 28</p>
+    </footer>
+
+    <script>
+        const newsData = [
+            { id: 1, title: "Major International Summit Begins Today", desc: "World leaders gather to discuss climate and trade agreements.", img: "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/i8W9QdrGZP4k/v2/-1x-1.webp", featured: true },
+            { id: 2, title: "Champions League Final Preview", desc: "Top teams face off in highly anticipated match.", img: "https://ichef.bbci.co.uk/ace/branded_sport/1200/cpsprodpb/777b/live/468d56e0-1846-11ef-be2b-033e2595d1e2.jpg" },
+            { id: 3, title: "AI Breakthrough Announced", desc: "New model promises faster and smarter computing.", img: "https://bernardmarr.com/wp-content/uploads/2024/10/The-Next-Breakthrough-In-Artificial-Intelligence-How-Quantum-AI-Will-Reshape-Our-World.webp" },
+            { id: 4, title: "Blockbuster Movie Release", desc: "Fans excited for the return of iconic franchise.", img: "https://www.hollywoodreporter.com/wp-content/uploads/2013/09/179384525.jpg?w=1440&h=810&crop=1" },
+            { id: 5, title: "Economic Growth Reported", desc: "Positive indicators for global markets this quarter.", img: "https://images.stockcake.com/public/e/9/6/e9663490-c84e-4d9e-9dff-6287a973c766_large/global-leaders-meet-stockcake.jpg" },
+            { id: 6, title: "Olympic Records Broken", desc: "Athletes shine with incredible performances.", img: "https://static01.nyt.com/images/2021/08/08/sports/08olympics-world-records/merlin_192498801_5aa5085a-4c48-4818-8a61-80c2b65b6893-superJumbo.jpg" }
+        ];
+
+        // Clear featured section completely
+        document.getElementById('featured').innerHTML = '';
+        const featured = newsData.find(a => a.featured);
+        document.getElementById('featured').innerHTML = `
+            <img src="\( {featured.img}" alt=" \){featured.title}">
+            <h1>${featured.title}</h1>
+            <p>${featured.desc}</p>
+            <a href="article.html?id=${featured.id}">Read Full Article →</a>
+        `;
+
+        // Clear grid completely
+        document.getElementById('news-grid').innerHTML = '';
+        newsData.forEach(article => {
+            if (!article.featured) {
+                document.getElementById('news-grid').innerHTML += `
+                    <div class="card">
+                        <img src="\( {article.img}" alt=" \){article.title}">
+                        <div class="card-body">
+                            <h3>${article.title}</h3>
+                            <p>${article.desc}</p>
+                            <a href="article.html?id=${article.id}">Read More →</a>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

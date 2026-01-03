@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article - CNN Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">CNN Clone</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">World</a></li>
+                <li><a href="#">Sports</a></li>
+                <li><a href="#">Tech</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="article-page" id="article-content">
+            <p>Loading article...</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 CNN Clone</p>
+    </footer>
+
+    <script>
+        // Same news data as script.js
+        const newsData = [
+            { id: 1, title: "Major International Summit Begins Today", desc: "World leaders gather...", content: "Full detailed report: The annual global summit has officially kicked off with representatives from over 50 countries. Key topics include climate action, trade partnerships, and technological cooperation...", img: "https://via.placeholder.com/800x400?text=Breaking+News", category: "World" },
+            { id: 2, title: "Champions League Final Preview", content: "The stage is set for one of the biggest matches in club football...", img: "https://via.placeholder.com/600x400?text=Sports", category: "Sports" },
+            { id: 3, title: "AI Breakthrough Announced", content: "Researchers unveiled a new AI model capable of advanced reasoning and faster processing...", img: "https://via.placeholder.com/600x400?text=Tech", category: "Technology" },
+            { id: 4, title: "Blockbuster Movie Release", content: "The long-awaited sequel hits theaters worldwide this weekend...", img: "https://via.placeholder.com/600x400?text=Entertainment", category: "Entertainment" },
+            { id: 5, title: "Economic Growth Reported", content: "Latest reports show steady growth across major economies...", img: "https://via.placeholder.com/600x400?text=Business", category: "World" },
+            { id: 6, title: "Olympic Records Broken", content: "Multiple world records shattered on day 5 of competition...", img: "https://via.placeholder.com/600x400?text=Olympics", category: "Sports" }
+        ];
+
+        // Get article ID from URL
+        const params = new URLSearchParams(window.location.search);
+        const id = parseInt(params.get('id'));
+        const article = newsData.find(a => a.id === id);
+
+        if (article) {
+            document.getElementById('article-content').innerHTML = `
+                <img src="\( {article.img}" alt=" \){article.title}" style="width:100%; border-radius:8px; margin-bottom:1rem;">
+                <h1>${article.title}</h1>
+                <p style="font-size:1.1rem; color:#555; margin:1rem 0;">${article.content || "Full article content: Detailed news reporting with analysis and updates."}</p>
+                <a href="index.html" style="display:inline-block; margin-top:2rem; color:#c00;">← Back to Home</a>
+            `;
+        } else {
+            document.getElementById('article-content').innerHTML = "<h1>Article Not Found</h1><p><a href='index.html'>← Back to Home</a></p>";
+        }
+    </script>
+</body>
+</html>
